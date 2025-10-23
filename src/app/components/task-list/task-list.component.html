@@ -1,0 +1,38 @@
+<div class="task-list">
+  <h2>Task Management</h2>
+
+  <!-- Statistics -->
+  <div class="stats">
+    <span>Total: {{ tasks().length }}</span>
+    <span>Completed: {{ completedCount() }}</span>
+    <span>Progress: {{ completionPercentage() }}%</span>
+  </div>
+
+  <!-- Filter Controls -->
+  <div class="filters">
+    <button (click)="filterByPriority('high')">High Priority</button>
+    <button (click)="filterByPriority('medium')">Medium Priority</button>
+    <button (click)="showAllTasks()">Show All</button>
+  </div>
+
+  <!-- Task List -->
+  <div class="tasks">
+    <div *ngFor="let task of filteredTasks()"
+          class="task-item"
+          [class.completed]="task.completed">
+      <h3>{{ task.title }}</h3>
+      <p>{{ task.description }}</p>
+      <span class="priority {{ task.priority }}">{{ task.priority }}</span>
+      <button (click)="toggleTask(task)">
+        {{ task.completed ? 'Undo' : 'Complete' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Add Task Form -->
+  <div class="add-task">
+    <input [(ngModel)]="newTaskTitle" placeholder="Task title" />
+    <textarea [(ngModel)]="newTaskDescription" placeholder="Task description"></textarea>
+    <button (click)="addTask()">Add Task</button>
+  </div>
+</div>

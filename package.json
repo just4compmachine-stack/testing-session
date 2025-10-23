@@ -1,5 +1,5 @@
 {
-  "name": "test-ssr",
+  "name": "testing-session",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -7,7 +7,7 @@
     "build": "ng build --configuration production --aot",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:Test-ssr": "node dist/test-ssr/server/server.mjs"
+    "serve:ssr:testing-session": "node dist/testing-session/server/server.mjs"
   },
   "private": true,
   "dependencies": {
